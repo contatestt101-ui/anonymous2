@@ -5,8 +5,8 @@
 const firebaseConfig = {
   // 🔥 CONFIGURAÇÕES DO FIREBASE - PROJETO CONFIGURADO E FUNCIONANDO!
   apiKey: "AIzaSyDKB2ip_7s1UN2Cj1lu1hkp0WoLBpRdq8I",
-  authDomain: "anônimo-707e4.firebaseapp.com",
-  projectId: "anônimo-707e4",
+ authDomain: "anonymous-707e4.firebaseapp.com",
+  projectId: "anonymous-707e4",
   storageBucket: "anonymous-707e4.firebasestorage.app",
   messagingSenderId: "998622563951",
   appId: "1:998622563951:web:56c413dc8dd21d8e1c479a",
