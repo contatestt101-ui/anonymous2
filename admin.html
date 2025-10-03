@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Anonymous</title>
+    <meta name="description" content="Painel administrativo completo do sistema Anonymous.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body class="admin-body">
+    <!-- Tela de Login Admin -->
+    <div id="adminLogin" class="admin-login-screen">
+        <div class="admin-login-container">
+            <div class="admin-login-header">
+                <h1 class="admin-logo">👑 Admin Panel</h1>
+                <p class="admin-subtitle">Sistema Anonymous</p>
+            </div>
+            
+            <form id="adminLoginForm" class="admin-login-form">
+                <div class="admin-form-group">
+                    <label for="adminUser" class="admin-label">Usuário</label>
+                    <input 
+                        type="text" 
+                        id="adminUser" 
+                        class="admin-input" 
+                        placeholder="Digite o usuário admin"
+                        required
+                    >
+                </div>
+                
+                <div class="admin-form-group">
+                    <label for="adminPass" class="admin-label">Senha</label>
+                    <input 
+                        type="password" 
+                        id="adminPass" 
+                        class="admin-input" 
+                        placeholder="Digite a senha admin"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="admin-btn admin-btn-primary">
+                    🔐 Entrar no Painel
+                </button>
+                
+                <div id="adminLoginError" class="admin-error"></div>
+            </form>
+            
+            <div class="admin-login-info">
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel Admin Principal -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1 class="admin-title">👑 Painel Administrativo</h1>
+                <span class="admin-subtitle">Sistema Anonymous</span>
+            </div>
+            
+            <div class="admin-header-right">
+                <div class="admin-user-info">
+                    <span class="admin-user-name">Administrador</span>
+                    <span class="admin-user-role">Super Admin</span>
+                </div>
+                <button id="adminLogout" class="admin-btn admin-btn-secondary">
+                    🚪 Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="admin-nav">
+            <button class="admin-nav-btn active" data-section="dashboard">
+                📊 Dashboard
+            </button>
+            <button class="admin-nav-btn" data-section="users">
+                👥 Usuários
+            </button>
+            <button class="admin-nav-btn" data-section="messages">
+                💬 Mensagens
+            </button>
+            <button class="admin-nav-btn" data-section="credits">
+                💰 Créditos
+            </button>
+            <button class="admin-nav-btn" data-section="settings">
+                ⚙️ Configurações
+            </button>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="admin-main">
+            <!-- Dashboard -->
+            <section id="admin-dashboard" class="admin-section active">
+                <div class="admin-section-header">
+                    <h2 class="admin-section-title">📊 Dashboard Geral</h2>
+                    <button class="admin-btn admin-btn-primary" onclick="refreshDashboard()">
+                        🔄 Atualizar
+                    </button>
+                </div>
+
+                <!-- Cards de Estatísticas -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">👥</div>
+                        <div class="admin-stat-content">
+                            <h3 class="admin-stat-number" id="totalUsers">0</h3>
+                            <p class="admin-stat-label">Total de Usuários</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">💬</div>
+                        <div class="admin-stat-content">
+                            <h3 class="admin-stat-number" id="totalMessages">0</h3>
+                            <p class="admin-stat-label">Total de Mensagens</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">💰</div>
+                        <div class="admin-stat-content">
+                            <h3 class="admin-stat-number" id="totalCredits">0</h3>
+                            <p class="admin-stat-label">Créditos em Circulação</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">📈</div>
+                        <div class="admin-stat-content">
+                            <h3 class="admin-stat-number" id="todayMessages">0</h3>
+                            <p class="admin-stat-label">Mensagens Hoje</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos e Atividades Recentes -->
+                <div class="admin-dashboard-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">📈 Atividade Recente</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <div id="recentActivity" class="admin-activity-list">
+                                <div class="admin-activity-item">
+                                    <span class="admin-activity-icon">👤</span>
+                                    <span class="admin-activity-text">Carregando atividades...</span>
+                                    <span class="admin-activity-time">Agora</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">🎯 Estatísticas Rápidas</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <div class="admin-quick-stats">
+                                <div class="admin-quick-stat">
+                                    <span class="admin-quick-stat-label">Usuários Ativos (7 dias)</span>
+                                    <span class="admin-quick-stat-value" id="activeUsers">0</span>
+                                </div>
+                                <div class="admin-quick-stat">
+                                    <span class="admin-quick-stat-label">Taxa de Conversão</span>
+                                    <span class="admin-quick-stat-value" id="conversionRate">0%</span>
+                                </div>
+                                <div class="admin-quick-stat">
+                                    <span class="admin-quick-stat-label">Mensagens por Usuário</span>
+                                    <span class="admin-quick-stat-value" id="messagesPerUser">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usuários -->
+            <section id="admin-users" class="admin-section">
+                <div class="admin-section-header">
+                    <h2 class="admin-section-title">👥 Gerenciar Usuários</h2>
+                    <div class="admin-section-actions">
+                        <input 
+                            type="text" 
+                            id="userSearch" 
+                            class="admin-search" 
+                            placeholder="🔍 Buscar usuário..."
+                        >
+                        <button class="admin-btn admin-btn-primary" onclick="refreshUsers()">
+                            🔄 Atualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome de Usuário</th>
+                                <th>Email</th>
+                                <th>Créditos</th>
+                                <th>Mensagens</th>
+                                <th>Cadastro</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="8" class="admin-table-loading">
+                                    Carregando usuários...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Mensagens -->
+            <section id="admin-messages" class="admin-section">
+                <div class="admin-section-header">
+                    <h2 class="admin-section-title">💬 Gerenciar Mensagens</h2>
+                    <div class="admin-section-actions">
+                        <select id="messageFilter" class="admin-select">
+                            <option value="all">Todas as Mensagens</option>
+                            <option value="today">Hoje</option>
+                            <option value="week">Esta Semana</option>
+                            <option value="month">Este Mês</option>
+                        </select>
+                        <button class="admin-btn admin-btn-primary" onclick="refreshMessages()">
+                            🔄 Atualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Para Usuário</th>
+                                <th>Mensagem</th>
+                                <th>Data/Hora</th>
+                                <th>Pistas Reveladas</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr>
+                                <td colspan="6" class="admin-table-loading">
+                                    Carregando mensagens...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Créditos -->
+            <section id="admin-credits" class="admin-section">
+                <div class="admin-section-header">
+                    <h2 class="admin-section-title">💰 Gerenciar Créditos</h2>
+                    <button class="admin-btn admin-btn-primary" onclick="showAddCreditsModal()">
+                        ➕ Adicionar Créditos
+                    </button>
+                </div>
+
+                <div class="admin-credits-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">📊 Estatísticas de Créditos</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <div class="admin-credits-stats">
+                                <div class="admin-credit-stat">
+                                    <span class="admin-credit-stat-label">Total em Circulação</span>
+                                    <span class="admin-credit-stat-value" id="totalCreditsCirculation">0</span>
+                                </div>
+                                <div class="admin-credit-stat">
+                                    <span class="admin-credit-stat-label">Gastos Hoje</span>
+                                    <span class="admin-credit-stat-value" id="creditsSpentToday">0</span>
+                                </div>
+                                <div class="admin-credit-stat">
+                                    <span class="admin-credit-stat-label">Compras Hoje</span>
+                                    <span class="admin-credit-stat-value" id="creditsPurchasedToday">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">🏆 Top Usuários por Créditos</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <div id="topCreditUsers" class="admin-top-users">
+                                <div class="admin-top-user">
+                                    <span class="admin-top-user-rank">1</span>
+                                    <span class="admin-top-user-name">Carregando...</span>
+                                    <span class="admin-top-user-credits">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações -->
+            <section id="admin-settings" class="admin-section">
+                <div class="admin-section-header">
+                    <h2 class="admin-section-title">⚙️ Configurações do Sistema</h2>
+                </div>
+
+                <div class="admin-settings-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">🔧 Configurações Gerais</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <div class="admin-setting">
+                                <label class="admin-setting-label">
+                                    <input type="checkbox" id="allowRegistration" checked>
+                                    Permitir novos cadastros
+                                </label>
+                            </div>
+                            <div class="admin-setting">
+                                <label class="admin-setting-label">
+                                    <input type="checkbox" id="moderateMessages">
+                                    Moderar mensagens antes de exibir
+                                </label>
+                            </div>
+                            <div class="admin-setting">
+                                <label class="admin-setting-label">
+                                    Custo para revelar pistas:
+                                    <input type="number" id="revealCost" value="5" min="1" max="50">
+                                    créditos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">📊 Backup e Manutenção</h3>
+                        </div>
+                        <div class="admin-card-content">
+                            <button class="admin-btn admin-btn-secondary admin-btn-full">
+                                💾 Fazer Backup dos Dados
+                            </button>
+                            <button class="admin-btn admin-btn-secondary admin-btn-full">
+                                🧹 Limpar Mensagens Antigas
+                            </button>
+                            <button class="admin-btn admin-btn-danger admin-btn-full">
+                                ⚠️ Resetar Sistema (CUIDADO!)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Adicionar Créditos -->
+    <div id="addCreditsModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h3 class="admin-modal-title">➕ Adicionar Créditos</h3>
+                <button class="admin-modal-close" onclick="hideAddCreditsModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="addCreditsForm">
+                    <div class="admin-form-group">
+                        <label for="creditUserId" class="admin-label">Usuário</label>
+                        <select id="creditUserId" class="admin-select" required>
+                            <option value="">Selecione um usuário</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="creditAmount" class="admin-label">Quantidade de Créditos</label>
+                        <input 
+                            type="number" 
+                            id="creditAmount" 
+                            class="admin-input" 
+                            min="1" 
+                            max="10000" 
+                            required
+                        >
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="creditReason" class="admin-label">Motivo</label>
+                        <input 
+                            type="text" 
+                            id="creditReason" 
+                            class="admin-input" 
+                            placeholder="Ex: Bônus promocional"
+                        >
+                    </div>
+                </form>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="admin-btn admin-btn-secondary" onclick="hideAddCreditsModal()">
+                    Cancelar
+                </button>
+                <button class="admin-btn admin-btn-primary" onclick="addCreditsToUser()">
+                    ➕ Adicionar Créditos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

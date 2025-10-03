@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Anonymous - Mensagens Anônimas</title>
+    <meta name="description" content="Receba mensagens completamente anônimas com o Anonymous. Interface elegante e funcionalidades premium.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Anonymous">
+    
+    <!-- Performance Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">Anonymous</h1>
+                <p class="subtitle">Mensagens Anônimas</p>
+                <p class="description">Receba mensagens completamente anônimas</p>
+            </header>
+
+            <section class="benefits">
+                <div class="benefit-card">
+                    <span class="benefit-icon">👤</span>
+                    <h3 class="benefit-title">100% Anônimo</h3>
+                    <p class="benefit-text">Receba mensagens completamente anônimas</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3 class="benefit-title">Rápido e Fácil</h3>
+                    <p class="benefit-text">Configure em segundos</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">💎</span>
+                    <h3 class="benefit-title">Premium Experience</h3>
+                    <p class="benefit-text">Interface elegante e funcionalidades avançadas</p>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2 class="section-title">Como Funciona</h2>
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-number">1.</span>
+                        Crie sua conta e compartilhe seu link
+                    </li>
+                    <li class="step">
+                        <span class="step-number">2.</span>
+                        Receba mensagens anônimas
+                    </li>
+                    <li class="step">
+                        <span class="step-number">3.</span>
+                        Visualize no seu dashboard
+                    </li>
+                </ol>
+            </section>
+
+            <div class="buttons">
+                <a href="register.html" class="btn btn-primary">Criar Conta</a>
+                <a href="login.html" class="btn btn-secondary">Entrar</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+</body>
+</html>

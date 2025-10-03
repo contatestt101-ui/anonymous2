@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Criar Conta - Anonymous</title>
+    <meta name="description" content="Crie sua conta no Anonymous e comece a receber mensagens anônimas.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Anonymous">
+    
+    <!-- Performance Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">Criar Conta</h1>
+                <p class="subtitle">Comece a receber mensagens anônimas</p>
+            </header>
+
+            <div class="form-container">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername" class="form-label">Nome de Usuário</label>
+                        <input 
+                            type="text" 
+                            id="regUsername" 
+                            class="form-input" 
+                            placeholder="Digite seu nome de usuário"
+                            required
+                            minlength="3"
+                            maxlength="20"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail" class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            class="form-input" 
+                            placeholder="Digite seu email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword" class="form-label">Senha</label>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            class="form-input" 
+                            placeholder="Digite sua senha"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword" class="form-label">Confirmar Senha</label>
+                        <input 
+                            type="password" 
+                            id="regConfirmPassword" 
+                            class="form-input" 
+                            placeholder="Confirme sua senha"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        Criar Conta
+                    </button>
+
+                    <div id="regError" class="error"></div>
+                    <div id="regSuccess" class="success"></div>
+                </form>
+
+                <div class="text-center mt-20">
+                    <p style="color: var(--gray);">
+                        Já tem uma conta? 
+                        <a href="login.html" class="link">Entrar</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+</body>
+</html>

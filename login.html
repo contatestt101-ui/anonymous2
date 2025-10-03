@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Entrar - Anonymous</title>
+    <meta name="description" content="Faça login na sua conta Anonymous.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Anonymous">
+    
+    <!-- Performance Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">Entrar</h1>
+                <p class="subtitle">Acesse sua conta</p>
+            </header>
+
+            <div class="form-container">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername" class="form-label">Nome de Usuário</label>
+                        <input 
+                            type="text" 
+                            id="loginUsername" 
+                            class="form-input" 
+                            placeholder="Digite seu nome de usuário"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Senha</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            class="form-input" 
+                            placeholder="Digite sua senha"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        Entrar
+                    </button>
+
+                    <div id="loginError" class="error"></div>
+                    <div id="loginSuccess" class="success"></div>
+                </form>
+
+                <div class="text-center mt-20">
+                    <p style="color: var(--gray);">
+                        Não tem uma conta? 
+                        <a href="register.html" class="link">Criar Conta</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+</body>
+</html>

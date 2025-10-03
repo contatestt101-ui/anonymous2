@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mensagem Anônima - Anonymous</title>
+    <meta name="description" content="Envie uma mensagem anônima.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Anonymous">
+    
+    <!-- Performance Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">Mensagem Anônima</h1>
+                <p class="subtitle">Envie uma mensagem sem revelar sua identidade</p>
+            </header>
+
+            <div class="recipient-card">
+                <div class="recipient-username" id="targetUser">@usuario</div>
+                <div class="anonymous-badge">🎭 Sua identidade permanecerá anônima</div>
+            </div>
+
+            <div class="form-container">
+                <form id="messageForm">
+                    <div class="form-group">
+                        <label for="messageText" class="form-label">Sua Mensagem</label>
+                        <textarea 
+                            id="messageText" 
+                            class="textarea" 
+                            placeholder="Digite sua mensagem anônima aqui..."
+                            maxlength="500"
+                            required
+                        ></textarea>
+                        <div class="char-counter" id="charCounter">0/500</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        📤 Enviar Mensagem
+                    </button>
+
+                    <div id="msgError" class="error"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                <h2 class="modal-title">Mensagem Enviada!</h2>
+                <p style="color: var(--gray); margin-bottom: 30px;">
+                    Sua mensagem anônima foi enviada com sucesso!
+                </p>
+                
+                <div style="background: rgba(255, 215, 0, 0.1); border-radius: 12px; padding: 20px; margin-bottom: 30px;">
+                    <p style="color: var(--gold); margin-bottom: 16px;">
+                        💡 Quer receber mensagens anônimas também?
+                    </p>
+                    <p style="color: var(--white); font-size: 0.9rem;">
+                        Crie sua conta grátis e comece a receber mensagens anônimas!
+                    </p>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="register.html" class="btn btn-primary">
+                        ✨ Criar Minha Conta Grátis
+                    </a>
+                    <button class="btn btn-secondary" onclick="hideModal('successModal')">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+</body>
+</html>

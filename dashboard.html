@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dashboard - Anonymous</title>
+    <meta name="description" content="Seu painel de controle no Anonymous.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Anonymous">
+    
+    <!-- Performance Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 🔥 Firebase Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="firebase-functions.js"></script>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="username" id="dashUsername">@usuario</div>
+                <div class="credits" id="dashCredits">0</div>
+                <div class="credits-label">créditos</div>
+            </div>
+
+            <div class="link-section">
+                <div class="link-title">Seu link para receber mensagens:</div>
+                <div class="link-display" id="userLink">Carregando...</div>
+                <button class="btn btn-primary" id="copyLink" style="width: 100%;">
+                    📋 Copiar Link
+                </button>
+            </div>
+
+            <div class="buttons" style="margin-bottom: 30px;">
+                <button class="btn btn-primary" onclick="showModal('creditsModal')">
+                    💳 Comprar Créditos
+                </button>
+                <button class="btn btn-secondary" id="logout">
+                    🚪 Sair
+                </button>
+            </div>
+
+            <section>
+                <h2 class="section-title">Mensagens Recebidas</h2>
+                <div id="messagesContainer">
+                    <div class="empty-state">
+                        <span class="empty-icon">📭</span>
+                        <p>Carregando mensagens...</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="dashError" class="error"></div>
+            <div id="dashSuccess" class="success"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Compra de Créditos -->
+    <div id="creditsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('creditsModal')">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title">Comprar Créditos</h2>
+                <p class="modal-subtitle">Escolha um plano para revelar pistas das mensagens</p>
+            </div>
+            
+            <div class="plans-grid" id="plansContainer">
+                <!-- Planos serão carregados via JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: var(--gray); font-size: 0.8rem;">
+                    💡 Cada revelação de pistas custa 5 créditos
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pistas Reveladas -->
+    <div id="cluesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('cluesModal')">&times;</span>
+            <div id="cluesContent">
+                <!-- Conteúdo das pistas será carregado via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script-firebase.js"></script>
+</body>
+</html>
